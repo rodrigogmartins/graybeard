@@ -3,5 +3,6 @@
   "version": "0.5.0",
   "description": "Padrões, boas práticas e fluxos de desenvolvimento",
   "author": { "name": "Rodrigo Martins" },
-  "license": "MIT"
+  "license": "MIT",
+  "icon": "assets/logo.png"
 }

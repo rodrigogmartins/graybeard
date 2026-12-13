@@ -1,5 +1,6 @@
 {
   "name": "graybeard",
+  "description": "Development standards and workflows for Claude Code and GitHub Copilot",
   "owner": { "name": "Rodrigo" },
   "plugins": [
     {

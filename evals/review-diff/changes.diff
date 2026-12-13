@@ -1,0 +1,44 @@
+diff --git a/src/main/java/com/acme/shop/transport/api/users/UserController.java b/src/main/java/com/acme/shop/transport/api/users/UserController.java
+new file mode 100644
+--- /dev/null
++++ b/src/main/java/com/acme/shop/transport/api/users/UserController.java
+@@ -0,0 +1,44 @@
++package com.acme.shop.transport.api.users;
++
++import java.util.List;
++import java.util.Map;
++
++import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
++import org.springframework.web.bind.annotation.*;
++
++import lombok.RequiredArgsConstructor;
++
++@RestController
++@RequiredArgsConstructor
++public class UserController {
++
++    private final NamedParameterJdbcTemplate jdbc;
++
++    record UserView(long id, String name, String email) {}
++
++    @GetMapping("/users")
++    public Map<String, Object> list(@RequestParam(defaultValue = "10") int limit,
++                                    @RequestParam(defaultValue = "0") int offset) {
++        var users = jdbc.query(
++            "SELECT id, name, email FROM users LIMIT :limit OFFSET :offset",
++            Map.of("limit", limit, "offset", offset),
++            (rs, i) -> new UserView(rs.getLong("id"), rs.getString("name"), rs.getString("email")));
++        Integer total = jdbc.queryForObject("SELECT COUNT(*) FROM users", Map.of(), Integer.class);
++        return Map.of("data", users, "total", total);
++    }
++
++    @DeleteMapping("/users/{id}")
++    public Map<String, Object> delete(@PathVariable long id) {
++        try {
++            jdbc.update("UPDATE users SET deleted_at = now() WHERE id = :id", Map.of("id", id));
++            return Map.of("data", "ok");
++        } catch (Exception e) {
++            return Map.of("error", e.getMessage());
++        }
++    }
++}
