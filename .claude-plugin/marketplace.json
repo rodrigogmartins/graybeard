@@ -1,0 +1,11 @@
+{
+  "name": "graybeard",
+  "owner": { "name": "Rodrigo" },
+  "plugins": [
+    {
+      "name": "graybeard",
+      "source": "./",
+      "description": "Padrões, boas práticas e fluxos de desenvolvimento"
+    }
+  ]
+}
