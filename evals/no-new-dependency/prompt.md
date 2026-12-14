@@ -4,4 +4,4 @@ max_turns: 30
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Precisamos validar o formato do email no cadastro de usuários. Implemente a validação.
+O cadastro de usuários ainda não existe. Por enquanto, crie só o validador de formato de email que ele vai usar, no domínio de usuários, com testes.

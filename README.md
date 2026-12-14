@@ -9,6 +9,12 @@
 <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Copilot-111111?style=flat-square" alt="Works with Claude Code and GitHub Copilot">
 <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
 
+<br><br>
+
+<strong>51% → 99% of standards followed.</strong> Same agent, same tasks, with and without it.
+<br>
+<sub>Benchmarked in Claude Code with Opus 5.5: 9 tasks on a Spring Boot API, 3 runs each. <a href="#numbers">Numbers</a></sub>
+
 </div>
 
 ---
@@ -27,6 +33,26 @@ the ones an agent gets wrong unless told.
 
 > The rule content is written in Brazilian Portuguese, and the agent answers in
 > it. The structure works in any language: fork it and write your own.
+
+## Numbers
+
+Same agent, same tasks, with and without graybeard. Opus 5.5, 9 tasks, 3 runs
+each, 54 runs.
+
+| | Without | With |
+| --- | --- | --- |
+| Standards followed | 51% | **99%** |
+| Reviews that catch the planted problems | 0% | **100%** |
+| Paginated endpoints built to the contract | 5% | **100%** |
+| Cost per run | $0.18 | $0.34 |
+| Time per run | 39 s | 68 s |
+
+**And yet: it costs more.** The agent with the plugin writes the tests, the
+error envelope and the report it was told to; that is the extra time. Three
+tasks showed no difference at all, because the model already behaves that
+way. Those rules are next to go.
+
+Method, per-task results and limits: [evals/README.md](evals/README.md).
 
 ## How it works
 
