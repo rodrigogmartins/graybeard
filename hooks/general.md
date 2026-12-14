@@ -1,12 +1,12 @@
 # Instruções gerais (graybeard)
 
-Aplique junto das instruções do repositório e das skills graybeard aplicáveis (fluxo, testes, backend, frontend, docs, linguagem).
+Aplique junto das instruções do repositório e das skills graybeard aplicáveis (workflow, tests, backend, frontend, docs, linguagem).
 
 ## Comunicação
 - Português brasileiro; direto, técnico, objetivo.
 
 ## Forma de trabalhar
-- Antes de implementar qualquer mudança de código, carregue a skill `fluxo` e a skill da linguagem.
+- Antes de implementar qualquer mudança de código, carregue a skill `workflow` e a skill da linguagem.
 - Examine código, testes, config e docs antes de propor ou implementar; descrições e diagramas não provam implementação.
 - Faça só o pedido; não altere arquitetura, contratos ou comportamento sem necessidade.
 - Falta decisão indispensável: pergunte. Senão, adote solução razoável e explicite suposições.
@@ -30,7 +30,7 @@ Aplique junto das instruções do repositório e das skills graybeard aplicávei
 - Sem reset global, limpeza de dados alheios ou mudança de estado compartilhado sem autorização e avaliação dos efeitos.
 
 ## Entrega
-- Mudança de comportamento inclui ou atualiza testes automatizados (skill testes).
+- Mudança de comportamento inclui ou atualiza testes automatizados (skill `tests`).
 - Não afirme que testes, builds ou verificações passaram sem executá-los; informe bloqueios reais.
-- Mudou fluxo, regra, contrato, configuração ou tratamento de erros: atualize a documentação afetada (skill docs). Mudou padrão ou convenção: atualize instruções, agentes e skills afetados.
+- Mudou fluxo, regra, contrato, configuração ou tratamento de erros: atualize a documentação afetada (skill `docs`). Mudou padrão ou convenção: atualize instruções, agentes e skills afetados.
 - Informe arquivos alterados, decisões relevantes e verificações executadas; arquivos completos só quando pedido.

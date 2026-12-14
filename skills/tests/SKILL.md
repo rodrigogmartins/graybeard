@@ -1,5 +1,5 @@
 ---
-name: testes
+name: tests
 description: Padrões de testes independentes de linguagem - cenários derivados do requisito, cobertura de sucesso/falha/limites/efeitos colaterais, testes focais vs jornadas, ferramentas de preparação, escopo de verificação. Use ao escrever, alterar, revisar ou executar testes.
 ---
 

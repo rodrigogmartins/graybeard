@@ -41,7 +41,7 @@ Em código de servidor, carregue também a skill `backend`.
 
 ## Testes Java
 
-Carregue também a skill `testes` (regras gerais de testes).
+Carregue também a skill `tests` (regras gerais de testes).
 
 - Use JUnit 5, Mockito e AssertJ quando já estiverem disponíveis no projeto. Testes unitários não devem fazer chamadas reais à rede, ao banco ou a serviços externos.
 - Use nomes `givenCondition_whenAction_thenExpectedResult` e seções `// Arrange`, `// Act`, `// Assert`, conforme o padrão do projeto. Declare tipos explicitamente.

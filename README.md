@@ -64,17 +64,17 @@ others. So graybeard loads in layers, and only the first one is always on.
 | Layer | Where | When it loads |
 | --- | --- | --- |
 | General | `hooks/general.md` | Every session (~420 words) |
-| Workflow | `skills/fluxo` | Before any code change |
-| Tests | `skills/testes` | When writing or reviewing tests |
+| Workflow | `skills/workflow` | Before any code change |
+| Tests | `skills/tests` | When writing or reviewing tests |
 | Backend | `skills/backend` | Server code, APIs, messaging |
 | Frontend | `skills/frontend` | UI work |
 | Docs | `skills/docs` | Docs and diagrams |
 | Language | `skills/java`, ... | When touching that language |
-| Review | `agents/revisor` + `/revisar` | When you call it |
+| Review | `agents/reviewer` + `/review` | When you call it |
 
 Skills follow the open [Agent Skills](https://agentskills.io) format: only the
 name and description sit in context until the agent needs the body. A language
-skill chains to the general ones it depends on, so `java` pulls in `testes`
+skill chains to the general ones it depends on, so `java` pulls in `tests`
 and `backend` when the task calls for them.
 
 **The goal was never "fewest tokens."** It is the fewest rules that change
@@ -135,9 +135,9 @@ lists it, and you merge by hand.
 
 | Command | What it does |
 | --- | --- |
-| `/graybeard:revisar [scope]` | Runs `revisor`, a read-only reviewer with a clean context, on the current diff (or the file, use case, or commit you name). Findings ranked blocking, important, suggestion, each with file and line. In Copilot: the `revisar` prompt. |
+| `/graybeard:review [scope]` | Runs `reviewer`, a read-only reviewer with a clean context, on the current diff (or the file, use case, or commit you name). Findings ranked blocking, important, suggestion, each with file and line. In Copilot: the `review` prompt. |
 
-Skills can also be invoked by name (`/graybeard:fluxo`, `/graybeard:java`, ...),
+Skills can also be invoked by name (`/graybeard:workflow`, `/graybeard:java`, ...),
 but you should not need to: their descriptions are the trigger.
 
 ## Writing your own rules
@@ -156,8 +156,8 @@ New language: copy `templates/language-skill/` to `skills/<language>/`, keep
 `name` equal to the folder, and bump `version` in `.claude-plugin/plugin.json`.
 Run `claude plugin validate .` before you push.
 
-The reviewer exists twice, `agents/revisor.md` (Claude) and
-`copilot/agents/revisor.agent.md` (Copilot). Change the checklist, change both.
+The reviewer exists twice, `agents/reviewer.md` (Claude) and
+`copilot/agents/reviewer.agent.md` (Copilot). Change the checklist, change both.
 
 ## FAQ
 

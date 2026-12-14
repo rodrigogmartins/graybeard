@@ -1,5 +1,5 @@
 ---
-name: fluxo
+name: workflow
 description: Fluxo de desenvolvimento obrigatório (escopo, cenários derivados do requisito, menor alteração, testes e docs, relato). Use SEMPRE antes de implementar qualquer feature, correção, refatoração ou mudança de comportamento em código, inclusive pequenas.
 ---
 

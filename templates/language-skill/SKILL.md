@@ -13,5 +13,5 @@ description: Padrões de LINGUAGEM (estrutura, estilo, testes com FERRAMENTA). U
 
 ## Testes
 
-Carregue também a skill `testes` (regras gerais de testes).
+Carregue também a skill `tests` (regras gerais de testes).
 - TODO
