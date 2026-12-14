@@ -6,6 +6,8 @@
 
 <br><br>
 
+<img src="https://img.shields.io/github/stars/rodrigogmartins/graybeard?style=flat-square&color=111111&label=stars" alt="GitHub stars">
+<img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Frodrigogmartins%2Fgraybeard%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&style=flat-square&color=111111" alt="Plugin version">
 <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Copilot-111111?style=flat-square" alt="Works with Claude Code and GitHub Copilot">
 <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
 
