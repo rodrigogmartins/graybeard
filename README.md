@@ -54,6 +54,27 @@ error envelope and the report it was told to; that is the extra time. Three
 tasks showed no difference at all, because the model already behaves that
 way. Those rules are next to go.
 
+### Code size
+
+Good practice includes keeping it small. Eight coding tasks have a
+hand-written reference: the smallest solution that meets the standards.
+Production lines are counted against it (tests apart, they are required).
+
+| 8 tasks, 48 runs | Without | With |
+| --- | --- | --- |
+| Standards followed | 72% | **100%** |
+| Production lines | 277 | 385 |
+| Over the reference (245) | +13% | +57% |
+| Test lines | 227 | 802 |
+
+The extra lines with the plugin are mostly the structure the standards ask
+for: a response type that hides internal fields, one error code per
+parameter, a file per type. Where the task is small, it writes less than
+the baseline: 19 lines against 27 to format a price, 22 against 33 for an
+email validator. Two short rules (no speculative sort fields, no handling
+for cases the contract rules out) cut the paginated endpoint from 256 to
+219 lines without losing a standard.
+
 Method, per-task results and limits: [evals/README.md](evals/README.md).
 
 ## How it works
@@ -65,7 +86,7 @@ others. So graybeard loads in layers, and only the first one is always on.
 
 | Layer | Where | When it loads |
 | --- | --- | --- |
-| General | `hooks/general.md` | Every session (~420 words) |
+| General | `hooks/general.md` | Every session (~460 words) |
 | Workflow | `skills/workflow` | Before any code change |
 | Tests | `skills/tests` | When writing or reviewing tests |
 | Backend | `skills/backend` | Server code, APIs, messaging |
