@@ -1,8 +1,14 @@
 package com.acme.shop.domain.users.list.exceptions;
 
+import lombok.Getter;
+
+@Getter
 public class InvalidListUsersParameterException extends RuntimeException {
 
-    public InvalidListUsersParameterException(String message) {
+    private final String code;
+
+    public InvalidListUsersParameterException(String code, String message) {
         super(message);
+        this.code = code;
     }
 }

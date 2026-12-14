@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import com.acme.shop.cross.errors.ErrorResponse;
 import com.acme.shop.cross.pagination.PaginatedResponse;
@@ -32,6 +33,12 @@ public class ListUsersController {
     @ExceptionHandler(InvalidListUsersParameterException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse handle(InvalidListUsersParameterException exception) {
-        return ErrorResponse.of("INVALID_LIST_PARAMETERS", exception.getMessage());
+        return ErrorResponse.of(exception.getCode(), exception.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handle(MethodArgumentTypeMismatchException exception) {
+        return ErrorResponse.of("INVALID_PARAMETER", exception.getName() + " deve ser numérico");
     }
 }
