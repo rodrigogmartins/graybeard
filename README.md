@@ -58,6 +58,8 @@ Method, per-task results and limits: [evals/README.md](evals/README.md).
 
 ## How it works
 
+User-facing guide to the standards and their technical references: [Engineering standards](docs/README.md).
+
 Instructions cost tokens on every turn, and every rule you add dilutes the
 others. So graybeard loads in layers, and only the first one is always on.
 
