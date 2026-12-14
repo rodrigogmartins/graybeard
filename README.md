@@ -86,7 +86,7 @@ goes.
 Two prompts, one at a time:
 
 ```text
-/plugin marketplace add <owner>/graybeard
+/plugin marketplace add rodrigogmartins/graybeard
 ```
 
 ```text
@@ -109,7 +109,7 @@ everyone who opens the repo gets the prompt to install:
 ```json
 {
   "extraKnownMarketplaces": {
-    "graybeard": { "source": { "source": "github", "repo": "<owner>/graybeard" } }
+    "graybeard": { "source": { "source": "github", "repo": "rodrigogmartins/graybeard" } }
   },
   "enabledPlugins": { "graybeard@graybeard": true }
 }
@@ -121,7 +121,7 @@ Copilot reads the same skills. Clone the repo and run the installer (bash; Git
 Bash on Windows):
 
 ```bash
-git clone https://github.com/<owner>/graybeard.git
+git clone https://github.com/rodrigogmartins/graybeard.git
 graybeard/scripts/install-copilot.sh                 # skills -> ~/.copilot/skills
 graybeard/scripts/install-copilot.sh path/to/project # + .github/copilot-instructions.md, agent, prompt
 ```
