@@ -36,6 +36,7 @@ Em código de servidor, carregue também a skill `backend`.
 - Preserve constraints, limites de campos, normalização e regras de unicidade.
 - Use Lombok e `RestClient` conforme os padrões existentes. Respeite qualifiers, timeouts e clientes específicos.
 - Configurações de execução pertencem a `application.yaml` e às classes de propriedades. Configurações obrigatórias devem continuar falhando na inicialização quando ausentes ou inválidas.
+- Configuração própria da aplicação usa sempre `@ConfigurationProperties` com record, uma classe por prefixo ou funcionalidade (não uma por propriedade), mesmo com uma única propriedade. Valide no construtor compacto ou com `@Validated` quando `spring-boot-starter-validation` já existir. `@Value` só para expressões SpEL ou em testes.
 - Não reintroduza credenciais padrão inseguras.
 - Antes de adicionar dependências, verifique o `pom.xml`, o Java e o Spring existentes. Não adicione interfaces, factories, builders ou camadas sem necessidade concreta.
 
