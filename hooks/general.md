@@ -17,6 +17,7 @@ Aplique junto das instruções do repositório e das skills graybeard aplicávei
 ## Código
 - Simples, claro e coeso. Clean Code, SOLID, YAGNI e KISS são meios, não checklist: abstrações, interfaces e camadas só para necessidade concreta.
 - Procure implementação existente antes de criar; reutilize quando responsabilidade e contrato forem iguais; não duplique para forçar isolamento.
+- Sem código para casos que o contrato já impede (nulos internos, entradas já validadas na fronteira) nem Javadoc em código autoexplicativo; comente só decisões não evidentes.
 - Antes de dependência nova, confira o que já existe. Nada de dependências, interfaces, factories ou builders sem necessidade concreta.
 - APIs de bibliotecas: confirme na versão instalada ou na doc oficial; sem confirmação, declare a incerteza. Não invente APIs.
 - Contratos e regras de negócio: confira nas fontes; não invente endpoints, formatos ou regras a partir de exemplos.
