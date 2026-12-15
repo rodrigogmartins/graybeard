@@ -35,7 +35,7 @@ An item lookup uses `data` with a singular resource name and no pagination. Gray
 In the convention, success omits `errors`; a failure contains errors and omits success data and pagination:
 
 ```json
-{ "errors": [{ "code": "INVALID_LIST_PARAMETERS", "message": "Parâmetros de listagem inválidos" }] }
+{ "errors": [{ "code": "INVALID_LIST_PARAMETERS", "message": "Invalid list parameters" }] }
 ```
 
 Error codes should remain stable for clients. Messages must not expose secrets or exception internals. The response language is a Graybeard convention for the application, not a requirement of HTTP.

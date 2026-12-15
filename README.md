@@ -33,8 +33,8 @@ contract, how to document a flow. Not generic best practices the model
 already knows. The specific decisions a senior engineer makes on purpose, and
 the ones an agent gets wrong unless told.
 
-> The rule content is written in Brazilian Portuguese, and the agent answers in
-> it. The structure works in any language: fork it and write your own.
+> The rules are written in English. The agent still replies in the language
+> you write to it in.
 
 ## Numbers
 
@@ -182,6 +182,9 @@ Run `claude plugin validate .` before you push.
 The reviewer exists twice, `agents/reviewer.md` (Claude) and
 `copilot/agents/reviewer.agent.md` (Copilot). Change the checklist, change both.
 
+Want to propose a rule, a language or a benchmark case upstream? See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## FAQ
 
 **Why not just a big `CLAUDE.md`?**
@@ -195,8 +198,9 @@ No. graybeard is how you work everywhere. Your repo's `CLAUDE.md` or
 **Will it rewrite my architecture?**
 No. The first rule is to read what exists and change only what was asked.
 
-**Why Portuguese?**
-Because that is the language its author works in. Fork it.
+**What language does it answer in?**
+Yours. The rules are in English; the general layer tells the agent to reply
+in the user's language, and API messages follow the project's language.
 
 ## License
 

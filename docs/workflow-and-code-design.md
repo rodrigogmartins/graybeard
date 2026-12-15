@@ -46,5 +46,5 @@ Do not turn a five-file feature into a thirty-file cleanup just to satisfy the S
 - Robert C. Martin, *Clean Code*, chapters 2–3 — meaningful names and functions. [Publisher page](https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship/P200000000208/9780132350884)
 - Martin Fowler, [Refactoring](https://refactoring.com/) — improve internal structure while preserving observable behavior.
 - Martin Fowler, [YAGNI](https://martinfowler.com/bliki/Yagni.html) — avoid speculative complexity.
-- Refactoring.Guru, [Code Smells](https://refactoring.guru/pt-br/refactoring/smells) — catalog of symptoms that may indicate a design problem; assess the context before choosing a refactoring.
+- Refactoring.Guru, [Code Smells](https://refactoring.guru/refactoring/smells) — catalog of symptoms that may indicate a design problem; assess the context before choosing a refactoring.
 - Robert C. Martin, [The Boy Scout Rule](https://blog.cleancoder.com/uncle-bob/2014/01/17/TheBoyScoutRule.html) — leave code cleaner than you found it. Graybeard applies this as a bounded, nearby improvement, not a mandate for unrelated cleanup.

@@ -2,7 +2,7 @@
 
 A code smell is a clue that a design may be harder to understand or change than it needs to be. It is not proof of a defect, and it does not require a refactor by itself. Look for the cost it causes in the current task, then choose the smallest useful treatment.
 
-The categories and names below follow [Refactoring.Guru's code smell catalog](https://refactoring.guru/pt-br/refactoring/smells). The examples are illustrative and intentionally small; a real codebase may have good reasons for similar-looking code.
+The categories and names below follow [Refactoring.Guru's code smell catalog](https://refactoring.guru/refactoring/smells). The examples are illustrative and intentionally small; a real codebase may have good reasons for similar-looking code.
 
 ## Bloaters
 
@@ -75,6 +75,6 @@ The Scout Rule is a direction to leave touched code a little better, not a quota
 
 ## References
 
-- Refactoring.Guru, [Code Smells](https://refactoring.guru/pt-br/refactoring/smells) — catalog organized into Bloaters, Object-Orientation Abusers, Change Preventers, Dispensables, and Couplers, with identification signs and refactoring options.
+- Refactoring.Guru, [Code Smells](https://refactoring.guru/refactoring/smells) — catalog organized into Bloaters, Object-Orientation Abusers, Change Preventers, Dispensables, and Couplers, with identification signs and refactoring options.
 - Robert C. Martin, [The Boy Scout Rule](https://blog.cleancoder.com/uncle-bob/2014/01/17/TheBoyScoutRule.html) — leave code cleaner than you found it; Graybeard bounds this to useful, low-risk improvements near the requested change.
 - Martin Fowler, [Refactoring](https://refactoring.com/) — behavior-preserving restructuring techniques.
