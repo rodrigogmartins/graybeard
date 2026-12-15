@@ -1,10 +1,10 @@
-# Resultados das execuções do benchmark (claude plugin eval)
+# Benchmark run results (claude plugin eval)
 evals/results/
 
-# Configurações locais do Claude Code
+# Claude Code local settings
 .claude/settings.local.json
 
-# Sistema operacional e editores
+# OS and editors
 .DS_Store
 Thumbs.db
 .idea/

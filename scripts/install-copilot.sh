@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Instala o graybeard para o GitHub Copilot.
-#   scripts/install-copilot.sh            -> skills em ~/.copilot/skills
-#   scripts/install-copilot.sh <projeto>  -> também copia instruções gerais, agentes e prompts para <projeto>/.github
+# Installs graybeard for GitHub Copilot.
+#   scripts/install-copilot.sh            -> skills into ~/.copilot/skills
+#   scripts/install-copilot.sh <project>  -> also copies general instructions, agents and prompts into <project>/.github
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 
@@ -13,8 +13,8 @@ echo "skills -> ~/.copilot/skills"
 gh="$1/.github"
 mkdir -p "$gh/agents" "$gh/prompts"
 
-# ponytail: nunca sobrescreve arquivos do projeto; existentes são listados para mesclar à mão
-copy() { if [ -e "$2" ]; then echo "já existe (não alterado): $2"; else cp "$1" "$2"; echo "-> $2"; fi; }
+# Never overwrites project files; existing ones are listed to merge by hand
+copy() { if [ -e "$2" ]; then echo "already exists (unchanged): $2"; else cp "$1" "$2"; echo "-> $2"; fi; }
 copy "$root/hooks/general.md" "$gh/copilot-instructions.md"
 for f in "$root"/copilot/agents/*;  do copy "$f" "$gh/agents/$(basename "$f")";  done
 for f in "$root"/copilot/prompts/*; do copy "$f" "$gh/prompts/$(basename "$f")"; done
