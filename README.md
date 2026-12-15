@@ -13,7 +13,7 @@
 
 <br><br>
 
-<strong>51% → 99% of standards followed.</strong> Same agent, same tasks, with and without it.
+<strong>64% → 100% of standards followed.</strong> Same agent, same tasks, with and without it.
 <br>
 <sub>Benchmarked in Claude Code with Opus 5.5: 9 tasks on a Spring Boot API, 3 runs each. <a href="#numbers">Numbers</a></sub>
 
@@ -38,19 +38,19 @@ the ones an agent gets wrong unless told.
 
 ## Numbers
 
-Same agent, same tasks, with and without graybeard. Opus 5.5, 9 tasks, 3 runs
-each, 54 runs.
+Same agent, same tasks, with and without graybeard. Opus 5.5, 16 tasks, 3
+runs each, 96 runs.
 
 | | Without | With |
 | --- | --- | --- |
-| Standards followed | 51% | **99%** |
+| Standards followed | 64% | **100%** |
 | Reviews that catch the planted problems | 0% | **100%** |
-| Paginated endpoints built to the contract | 5% | **100%** |
-| Cost per run | $0.18 | $0.34 |
-| Time per run | 39 s | 68 s |
+| Paginated endpoints built to the contract | 10% | **100%** |
+| Cost per run | $0.17 | $0.33 |
+| Time per run | 36 s | 61 s |
 
 **And yet: it costs more.** The agent with the plugin writes the tests, the
-error envelope and the report it was told to; that is the extra time. Three
+error envelope and the report it was told to; that is the extra time. Six
 tasks showed no difference at all, because the model already behaves that
 way. Those rules are next to go.
 

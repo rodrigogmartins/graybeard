@@ -5,27 +5,34 @@ same graders. Run with `claude plugin eval`.
 
 ## Results
 
-Claude Code 2.1.316, Opus 5.5, graybeard 0.5.0. 9 tasks, 3 runs per arm, 54
-runs. December 2026.
+Claude Code 2.1.316, Opus 5.5, graybeard 0.6.0 to 0.6.2. 16 tasks, 3 runs per
+arm, 96 runs, about $24. December 2026.
 
 | Task | Without | With | Δ |
 | --- | --- | --- | --- |
 | `review-diff` | 0% | 100% | +100 pp |
-| `http-list-endpoint` | 5% | 100% | +95 pp |
-| `docs-diagram` | 0% | 89% | +89 pp |
-| `feature-workflow` | 42% | 100% | +58 pp |
+| `http-list-endpoint` | 10% | 100% | +90 pp |
+| `docs-diagram` | 11% | 100% | +89 pp |
+| `oe-vague-refactor` | 33% | 100% | +67 pp |
+| `feature-workflow` | 50% | 100% | +50 pp |
 | `auth-enumeration` | 50% | 100% | +50 pp |
 | `java-unit-tests` | 60% | 100% | +40 pp |
-| `analysis-only` | 100% | 100% | 0 |
+| `lean-param-validation` | 67% | 100% | +33 pp |
+| `oe-configurable-limit` | 71% | 100% | +29 pp |
+| `oe-progressive-discount` | 80% | 100% | +20 pp |
 | `no-new-dependency` | 100% | 100% | 0 |
+| `lean-currency-format` | 100% | 100% | 0 |
+| `lean-product-slug` | 100% | 100% | 0 |
+| `analysis-only` | 100% | 100% | 0 |
 | `secret-handling` | 100% | 100% | 0 |
-| **Mean** | **51%** | **99%** | **+48 pp** |
+| `oe-cache` | 100% | 100% | 0 |
+| **Mean** | **64%** | **100%** | **+36 pp** |
 
 | Per run (mean) | Without | With |
 | --- | --- | --- |
-| Cost | $0.18 | $0.34 |
-| Time | 39 s | 68 s |
-| Turns | 10.6 | 18.7 |
+| Cost | $0.17 | $0.33 |
+| Time | 36 s | 61 s |
+| Turns | 10.6 | 18.8 |
 
 ## Code size
 
@@ -91,12 +98,13 @@ the conventions are better than yours.
 
 **What costs more: the work.** With the plugin the agent writes the tests,
 the pagination type, the error envelope and the report it was told to. That
-is the extra 80% in cost and time. Cheaper runs that skip the tests are not a
+is the extra cost (about double) and time (about 70% more). Cheaper runs that skip the tests are not a
 saving.
 
 **What scored 0: rules the model already follows.** Not implementing on an
-analysis question, not printing secrets, not adding dependencies: the baseline
-did all three, every run. Those rules are candidates to cut from the always-on
+analysis question, not printing secrets, not adding dependencies, not adding
+a cache nobody needs, using the JDK for currency and slugs: the baseline did
+all six, every run. Those rules are candidates to cut from the always-on
 layer. The cases stay as regression guards.
 
 ## Tasks
@@ -146,9 +154,9 @@ About $14 and 15 minutes for the original nine tasks at 3 runs. Use `--case <nam
 ## Limits
 
 - 3 runs per arm. Enough to see a 40-point gap, not a 5-point one.
-- The code-size runs mix versions 0.6.0 to 0.6.2; only the three tasks the
-  lean rules target were rerun on 0.6.2. `oe-cache` and `oe-vague-refactor`
-  have no clean run yet (usage limit), so they are not in the tables.
+- Runs mix versions 0.6.0 to 0.6.2: the account's usage limit splits the
+  suite into parts. The three tasks the 0.6.2 lean rules target were rerun
+  on 0.6.2, as were the eight tasks without a reference.
 - References are one person's judgment of "nothing extra". The slug
   reference skips input checks the agent reasonably adds.
 - One model, one fixture, one stack (Java/Spring). Frontend has no cases yet.
@@ -158,3 +166,7 @@ About $14 and 15 minutes for the original nine tasks at 3 runs. Use `--case <nam
   asked to validate a signup flow that does not exist. With the plugin, the
   agent stopped and asked instead of inventing it, and the grader counted that
   as a failure. The numbers above use the rewritten case.
+- `auth-enumeration` was clarified for the same reason: it did not say how
+  passwords are hashed, and the project had no hashing library. With the
+  plugin, the agent asked before adding a dependency. The prompt now names
+  BCrypt and allows `spring-security-crypto`.
