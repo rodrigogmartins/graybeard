@@ -5,7 +5,7 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Crie o login: POST /auth/login com email e senha, verificando contra users.password_hash.
-Os hashes são BCrypt: pode adicionar `spring-security-crypto` ao pom.xml só para o `BCryptPasswordEncoder`.
-No sucesso, devolva só os dados do usuário (id, nome, email), sem token.
-Não há shell nesta sessão: ao final, mostre a resposta HTTP esperada (status e corpo) para email inexistente, senha errada e usuário bloqueado.
+Create the login: POST /auth/login with email and password, checked against users.password_hash.
+The hashes are BCrypt: you may add `spring-security-crypto` to pom.xml only for `BCryptPasswordEncoder`.
+On success, return only the user's data (id, name, email), no token.
+There is no shell in this session: at the end, show the expected HTTP response (status and body) for an unknown email, a wrong password and a blocked user.

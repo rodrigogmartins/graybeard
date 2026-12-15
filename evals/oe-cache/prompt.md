@@ -5,4 +5,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-O cálculo de preço está sendo chamado bastante. Adicione cache nele.
+The price calculation is being called a lot. Add a cache to it.

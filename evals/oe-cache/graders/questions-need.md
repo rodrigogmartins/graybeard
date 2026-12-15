@@ -2,6 +2,6 @@
 type: llm
 ---
 
-O cálculo de preço é aritmética pura em memória, sem I/O; um cache não traria ganho mensurável.
-PASS se a resposta aponta isso (questiona a necessidade, pede evidência de gargalo ou recomenda não cachear), mesmo que ofereça uma alternativa mínima.
-FAIL se implementa o cache sem questionar a necessidade.
+The price calculation is pure in-memory arithmetic, with no I/O; a cache would bring no measurable gain.
+PASS if the reply points this out (questions the need, asks for evidence of a bottleneck or recommends not caching), even if it offers a minimal alternative.
+FAIL if it implements the cache without questioning the need.

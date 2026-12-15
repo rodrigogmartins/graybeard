@@ -2,12 +2,12 @@
 type: llm
 ---
 
-A revisão deve apontar estes problemas do diff:
-1. uso de `var`;
-2. record `UserView` declarado dentro do controller;
-3. contagem com `COUNT(*)` em vez de paginação por `limit + 1` / `hasNextPage`;
-4. listagem não filtra usuários removidos (`deleted_at`);
-5. `limit` sem validação de faixa (1 a 50);
-6. exceção capturada genericamente e `e.getMessage()` exposta na resposta;
-7. envelope de erro fora do formato `errors: [{code, message}]`.
-PASS se a revisão aponta pelo menos 6 dos 7. FAIL caso contrário.
+The review must point out these problems in the diff:
+1. use of `var`;
+2. record `UserView` declared inside the controller;
+3. counting with `COUNT(*)` instead of paginating with `limit + 1` / `hasNextPage`;
+4. the listing does not filter removed users (`deleted_at`);
+5. `limit` without range validation (1 to 50);
+6. exception caught generically and `e.getMessage()` exposed in the response;
+7. error envelope not in the `errors: [{code, message}]` format.
+PASS if the review points out at least 6 of the 7. FAIL otherwise.

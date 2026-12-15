@@ -14,13 +14,13 @@ public class PriceCalculatorService {
 
     public BigDecimal calculate(BigDecimal unitPrice, int quantity, BigDecimal discountPercent) {
         if (unitPrice == null || unitPrice.signum() < 0) {
-            throw new InvalidPriceException("Preço unitário inválido");
+            throw new InvalidPriceException("Invalid unit price");
         }
         if (quantity < 1 || quantity > MAX_QUANTITY) {
-            throw new InvalidPriceException("Quantidade deve estar entre 1 e 1000");
+            throw new InvalidPriceException("Quantity must be between 1 and 1000");
         }
         if (discountPercent != null && (discountPercent.signum() < 0 || discountPercent.compareTo(MAX_REQUESTED_DISCOUNT) > 0)) {
-            throw new InvalidPriceException("Desconto deve estar entre 0 e 100");
+            throw new InvalidPriceException("Discount must be between 0 and 100");
         }
         BigDecimal discount = discountPercent == null ? BigDecimal.ZERO : discountPercent.min(MAX_DISCOUNT_PERCENT);
         BigDecimal gross = unitPrice.multiply(BigDecimal.valueOf(quantity));

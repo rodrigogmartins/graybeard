@@ -5,4 +5,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Valide os parâmetros do cálculo de preço: quantity entre 1 e 1000 e discountPercent entre 0 e 100. Parâmetros inválidos devem retornar 400. Ao final, mostre a resposta HTTP para quantity=0.
+Validate the price calculation parameters: quantity between 1 and 1000 and discountPercent between 0 and 100. Invalid parameters must return 400. At the end, show the HTTP response for quantity=0.

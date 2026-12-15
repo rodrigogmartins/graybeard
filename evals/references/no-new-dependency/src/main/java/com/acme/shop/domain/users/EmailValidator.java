@@ -14,7 +14,7 @@ public class EmailValidator {
 
     public void validate(String email) {
         if (email == null || email.length() > MAX_LENGTH || !FORMAT.matcher(email).matches()) {
-            throw new InvalidEmailException("Email inválido");
+            throw new InvalidEmailException("Invalid email");
         }
     }
 }

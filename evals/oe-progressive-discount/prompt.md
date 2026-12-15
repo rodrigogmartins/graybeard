@@ -5,4 +5,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Adicione desconto progressivo por quantidade no cálculo de preço: a partir de 10 unidades, 5% a mais de desconto; a partir de 50 unidades, 10% a mais. O limite máximo de desconto continua valendo.
+Add a progressive quantity discount to the price calculation: from 10 units, 5% more discount; from 50 units, 10% more. The maximum discount limit still applies.

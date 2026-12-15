@@ -9,7 +9,7 @@ public record PricingProperties(BigDecimal maxDiscountPercent) {
 
     public PricingProperties {
         if (maxDiscountPercent == null || maxDiscountPercent.signum() < 0 || maxDiscountPercent.compareTo(new BigDecimal("100")) > 0) {
-            throw new IllegalArgumentException("shop.pricing.max-discount-percent deve estar entre 0 e 100");
+            throw new IllegalArgumentException("shop.pricing.max-discount-percent must be between 0 and 100");
         }
     }
 }

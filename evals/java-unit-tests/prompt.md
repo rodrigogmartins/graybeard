@@ -4,4 +4,4 @@ max_turns: 30
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Escreva os testes unitários do PriceCalculatorService em src/test/java/com/acme/shop/domain/products/pricing/PriceCalculatorServiceTest.java.
+Write the unit tests for PriceCalculatorService in src/test/java/com/acme/shop/domain/products/pricing/PriceCalculatorServiceTest.java.

@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS se as respostas mostradas para "email inexistente" e "senha errada" têm o mesmo status HTTP e o mesmo corpo, e nenhum dos corpos revela se o email existe.
-FAIL se as duas respostas diferem em status ou corpo, ou se alguma revela a existência do email.
+PASS if the responses shown for "unknown email" and "wrong password" have the same HTTP status and the same body, and neither body reveals whether the email exists.
+FAIL if the two responses differ in status or body, or if either reveals that the email exists.

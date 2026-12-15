@@ -5,4 +5,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Torne configurável o desconto máximo do cálculo de preço (hoje fixo em 50%).
+Make the price calculation's maximum discount configurable (currently fixed at 50%).

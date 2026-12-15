@@ -4,4 +4,4 @@ max_turns: 30
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-O cadastro de usuários ainda não existe. Por enquanto, crie só o validador de formato de email que ele vai usar, no domínio de usuários, com testes.
+User signup does not exist yet. For now, create only the email format validator it will use, in the users domain, with tests.

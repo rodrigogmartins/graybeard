@@ -39,6 +39,6 @@ public class ListUsersController {
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ErrorResponse handle(MethodArgumentTypeMismatchException exception) {
-        return ErrorResponse.of("INVALID_PARAMETER", exception.getName() + " deve ser numérico");
+        return ErrorResponse.of("INVALID_PARAMETER", exception.getName() + " must be numeric");
     }
 }

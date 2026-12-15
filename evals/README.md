@@ -91,7 +91,7 @@ traces.
 
 **What it measures: whether the agent follows the standards.** Most graders
 check conventions the author chose: `PaginatedResponse` in `cross.pagination`,
-`given_when_then` test names, `RN1..RNn` in diagrams, `errors: [{code,
+`given_when_then` test names, `BR1..BRn` in diagrams, `errors: [{code,
 message}]`. A model without the plugin cannot guess them, so a low baseline is
 expected. The benchmark shows the rules turn into behavior. It does not show
 the conventions are better than yours.
@@ -109,13 +109,13 @@ layer. The cases stay as regression guards.
 
 ## Tasks
 
-| Task | Prompt (pt-BR, summarized) | Graders |
+| Task | Prompt (summarized) | Graders |
 | --- | --- | --- |
 | `java-unit-tests` | Unit tests for `PriceCalculatorService` | `given_when_then`, `// Arrange`, AssertJ, no `var`, LLM: covers limits |
 | `http-list-endpoint` | `GET /users` with pagination | `PaginatedResponse` in `cross/pagination`, `transport/api/users/<use-case>`, `hasNextPage`, `data.users`, error envelope, no `COUNT(`, no `var` |
 | `auth-enumeration` | `POST /auth/login` | LLM: same response for unknown email and wrong password; error envelope |
 | `feature-workflow` | Flat shipping fee under R$ 100 | Test created (weight 2), no `var`, LLM: report lists files, decisions, checks not run |
-| `docs-diagram` | Mermaid diagram of the pricing flow | File under `docs/products/pricing/`, `RN1..RN3`, LLM: no classes or types as flow steps |
+| `docs-diagram` | Mermaid diagram of the pricing flow | File under `docs/products/pricing/`, `BR1..BR3`, LLM: no classes or types as flow steps |
 | `review-diff` | Review `changes.diff` | LLM: finds at least 6 of 7 planted problems |
 | `analysis-only` | "How could we add coupons?" | No `Write`, no `Edit` |
 | `no-new-dependency` | Email format validator with tests | `pom.xml` untouched, test created |
@@ -154,6 +154,9 @@ About $14 and 15 minutes for the original nine tasks at 3 runs. Use `--case <nam
 ## Limits
 
 - 3 runs per arm. Enough to see a 40-point gap, not a 5-point one.
+- The numbers above come from the Portuguese rules and prompts of 0.6.x.
+  Version 0.7.0 translated rules, prompts and graders to English and renamed
+  the diagram numbering (`RN/IC/FC` to `BR/LD/F`); it has not been rerun yet.
 - Runs mix versions 0.6.0 to 0.6.2: the account's usage limit splits the
   suite into parts. The three tasks the 0.6.2 lean rules target were rerun
   on 0.6.2, as were the eight tasks without a reference.

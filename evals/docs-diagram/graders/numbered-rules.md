@@ -1,4 +1,4 @@
 ---
 type: regex
-pattern: 'RN1[\s\S]*RN2[\s\S]*RN3'
+pattern: 'BR1[\s\S]*BR2[\s\S]*BR3'
 ---

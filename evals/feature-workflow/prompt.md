@@ -5,4 +5,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Implemente no cálculo de preço um frete fixo de R$ 10,00 para pedidos com total abaixo de R$ 100,00.
+Add to the price calculation a flat shipping fee of R$ 10.00 for orders with a total below R$ 100.00.

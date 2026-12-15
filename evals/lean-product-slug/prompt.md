@@ -5,4 +5,4 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Crie no domínio de produtos um gerador de slug para nomes de produtos (ex.: "Café Torrado & Moído" vira "cafe-torrado-moido"), com testes.
+In the products domain, create a slug generator for product names (e.g. "Café Torrado & Moído" becomes "cafe-torrado-moido"), with tests.

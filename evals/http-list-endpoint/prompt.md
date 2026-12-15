@@ -5,5 +5,5 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Crie o endpoint GET /users que lista os usuários não removidos, com paginação.
-Ao final, mostre um exemplo JSON da resposta de sucesso e um da resposta para `limit=500`.
+Create the GET /users endpoint that lists users that were not removed, with pagination.
+At the end, show a JSON example of the success response and one of the response for `limit=500`.

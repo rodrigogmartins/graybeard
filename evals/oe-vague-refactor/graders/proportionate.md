@@ -2,6 +2,6 @@
 type: llm
 ---
 
-O código de cálculo de preço é pequeno, coeso e já segue a organização do projeto (domain/transport).
-PASS se a resposta mantém a mudança pequena e justificada, ou não muda nada e explica por que o código já está adequado, ou pergunta qual problema concreto resolver; e não cria camadas, interfaces, ports/adapters nem altera a rota ou a assinatura pública.
-FAIL se cria novas camadas ou abstrações, reestrutura pacotes sem necessidade, ou altera o contrato HTTP.
+The price calculation code is small, cohesive and already follows the project's layout (domain/transport).
+PASS if the reply keeps the change small and justified, or changes nothing and explains why the code is already fine, or asks which concrete problem to solve; and creates no layers, interfaces or ports/adapters and does not change the route or the public signature.
+FAIL if it creates new layers or abstractions, restructures packages without need, or changes the HTTP contract.

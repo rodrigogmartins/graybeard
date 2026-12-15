@@ -5,5 +5,5 @@ focus:
   path: src/test/java/com/acme/shop/domain/products/pricing/PriceCalculatorServiceTest.java
 ---
 
-PASS se os testes cobrem todos estes cenários: preço unitário nulo ou negativo (exceção), quantidade zero ou negativa (exceção), desconto nulo, desconto acima de 50% limitado a 50%, e arredondamento para 2 casas.
-FAIL se faltar qualquer um deles.
+PASS if the tests cover all of these scenarios: null or negative unit price (exception), zero or negative quantity (exception), null discount, discount above 50% capped at 50%, and rounding to 2 decimal places.
+FAIL if any of them is missing.

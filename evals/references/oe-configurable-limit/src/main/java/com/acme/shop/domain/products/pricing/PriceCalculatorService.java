@@ -15,10 +15,10 @@ public class PriceCalculatorService {
 
     public BigDecimal calculate(BigDecimal unitPrice, int quantity, BigDecimal discountPercent) {
         if (unitPrice == null || unitPrice.signum() < 0) {
-            throw new InvalidPriceException("Preço unitário inválido");
+            throw new InvalidPriceException("Invalid unit price");
         }
         if (quantity <= 0) {
-            throw new InvalidPriceException("Quantidade deve ser maior que zero");
+            throw new InvalidPriceException("Quantity must be greater than zero");
         }
         BigDecimal maxDiscount = pricingProperties.maxDiscountPercent();
         BigDecimal discount = discountPercent == null ? BigDecimal.ZERO : discountPercent.min(maxDiscount);
