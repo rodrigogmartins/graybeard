@@ -1,36 +1,36 @@
 ---
 name: backend
-description: Padrões de backend independentes de linguagem - organização transport/cross/domain, contratos HTTP (rotas, PaginatedResponse, ItemResponse, envelopes de erro, lotes), segurança e exploração manual. Use ao projetar, implementar ou revisar código de servidor, APIs ou mensageria.
+description: Language-independent backend standards - transport/cross/domain organization, HTTP contracts (routes, PaginatedResponse, ItemResponse, error envelopes, batches), security and manual exploration. Use when designing, implementing or reviewing server code, APIs or messaging.
 ---
 
-# Diretrizes de backend
+# Backend guidelines
 
-Complementam as instruções gerais e as específicas da linguagem e do projeto.
+They complement the general instructions and the language and project instructions.
 
-## Organização
+## Organization
 
-- Identifique a arquitetura adotada pelo projeto a partir de documentação e código. Não presuma nem imponha Clean Architecture, MVC ou outro modelo; registre o modelo e as fronteiras relevantes nas instruções específicas do projeto quando estiverem definidos.
-- Preserve `transport` para entradas e saídas HTTP ou mensagens e `cross` para integrações e funcionalidades transversais. Repositórios e clientes específicos podem permanecer no domínio ou caso de uso responsável; não mova infraestrutura nem altere arquitetura apenas para padronizar nomes.
-- Organize adapters em `transport/<protocolo>/<domínio>/<caso-de-uso>`, como `transport/api/users/login` ou `transport/messaging/users/registration`. Mantenha cada controller e listener focado em um caso de uso; se um adapter existente reunir ações independentes, separe-o em adapters próprios sem alterar rotas, formatos de mensagem ou comportamento. Coloque tipos exclusivos junto ao caso de uso e mantenha tipos compartilhados no menor pacote de domínio que os atende.
+- Identify the architecture the project uses from its docs and code. Do not assume or impose Clean Architecture, MVC or any other model; record the model and the relevant boundaries in the project's own instructions once they are defined.
+- Keep `transport` for HTTP or message input and output and `cross` for integrations and cross-cutting features. Specific repositories and clients may stay in the domain or use case that owns them; do not move infrastructure or change architecture just to standardize names.
+- Organize adapters as `transport/<protocol>/<domain>/<use-case>`, such as `transport/api/users/login` or `transport/messaging/users/registration`. Keep each controller and listener focused on one use case; if an existing adapter groups independent actions, split it into its own adapters without changing routes, message formats or behavior. Keep types exclusive to a use case next to it and shared types in the smallest domain package that serves them.
 
-## Contratos HTTP
+## HTTP contracts
 
-- Antes de criar ou alterar rotas, confira a história e os contratos existentes. Coloque o identificador do recurso no path quando a operação estiver associada a um recurso específico; use query parameters para filtros e paginação e o body para os dados da operação.
-- Prefira caminhos orientados a recursos, sem verbos desnecessários, e métodos HTTP coerentes: `GET` para consulta, `POST` para criação ou atribuição e `DELETE` para remoção. Operações em lote podem receber uma lista no body; não presuma que `DELETE` em lote dispense body.
-- Não substitua rotas existentes nem mantenha aliases automaticamente: confirme compatibilidade e consumidores antes de mudar contratos. Não invente regras ou formatos de retorno a partir de exemplos de URL.
-- Em lotes, esclareça os resultados por item, os identificadores dos erros, contagens, idempotência e o comportamento quando todos os itens falham. Diferencie o total processado com sucesso das alterações efetivamente realizadas e da contagem de registros persistidos.
-- Não antecipe filtros, campos de ordenação ou parâmetros que o requisito não pede.
-- Em listagens e contagens, defina explicitamente os filtros, paginação e tratamento de registros inativos ou removidos por soft delete, além do efeito do status de entidades relacionadas. Atualize testes, documentação e chamadas afetadas ao alterar o contrato.
-- Listagens HTTP usam `PaginatedResponse<T>`: `data` tipado com o nome da coleção e `pagination` na raiz (`limit`, `offset`, `hasNextPage`, `ordering`), obrigatório no sucesso inclusive vazio. Limit de 1 a 50, padrão 10; offset não negativo, padrão 0; consulte `limit + 1`, sem `COUNT`. Aceite `orderBy` e `orientation` (`ASC` ou `DESC`) opcionais, valide `orderBy` contra uma lista permitida específica da rota, só com os campos que o requisito pede (sem requisito, um único campo padrão estável) e devolva a ordenação efetiva em `pagination.ordering` (`field`, `orientation`). Preserve ordenações padrão, desempates estáveis e semântica coerente de comparação; ordene status por códigos estáveis e não use dados de coleções aninhadas para ordenar o item externo paginado.
-- Consultas individuais de entidades usam `ItemResponse<T>`, sem paginação, com `data` tipado contendo o nome do item (por exemplo, `user`). Não aplique envelopes a protocolos externos ou resultados de comandos sem requisito específico.
-- Nos envelopes, sucesso omite `errors`; falha retorna somente `errors: [{code, message}]`, omitindo `data` e `pagination`. Preserve códigos estáveis e use mensagens em português brasileiro nos retornos e logs autorais da aplicação, sem expor conteúdo sensível de exceções. Repasse essas regras aos agentes delegados.
+- Before creating or changing routes, check the story and the existing contracts. Put the resource identifier in the path when the operation targets a specific resource; use query parameters for filters and pagination and the body for the operation's data.
+- Prefer resource-oriented paths, without needless verbs, and consistent HTTP methods: `GET` to read, `POST` to create or assign and `DELETE` to remove. Batch operations may take a list in the body; do not assume a batch `DELETE` needs no body.
+- Do not replace existing routes or keep aliases automatically: confirm compatibility and consumers before changing contracts. Do not invent rules or response formats from example URLs.
+- In batches, make explicit the per-item results, the identifiers of the failures, counts, idempotency and the behavior when every item fails. Tell the total processed successfully apart from the changes actually made and from the count of persisted records.
+- In listings and counts, define explicitly the filters, pagination and handling of inactive or soft-deleted records, plus the effect of related entities' status. Update the affected tests, docs and calls when the contract changes.
+- Do not anticipate filters, sort fields or parameters the requirement does not ask for.
+- HTTP listings use `PaginatedResponse<T>`: typed `data` named after the collection and `pagination` at the root (`limit`, `offset`, `hasNextPage`, `ordering`), required on success even when empty. Limit 1 to 50, default 10; non-negative offset, default 0; query `limit + 1`, no `COUNT`. Accept optional `orderBy` and `orientation` (`ASC` or `DESC`), validate `orderBy` against an allow-list specific to the route, with only the fields the requirement asks for (no requirement, a single stable default field), and return the effective ordering in `pagination.ordering` (`field`, `orientation`). Keep default orderings, stable tie-breakers and consistent comparison semantics; order statuses by stable codes and do not use nested collections' data to order the outer paginated item.
+- Single-entity reads use `ItemResponse<T>`, without pagination, with typed `data` holding the item's name (for example, `user`). Do not apply envelopes to external protocols or command results without a specific requirement.
+- In envelopes, success omits `errors`; failure returns only `errors: [{code, message}]`, omitting `data` and `pagination`. Keep codes stable and write messages in the project's language, without exposing sensitive exception content. Pass these rules on to delegated agents.
 
-## Erros e segurança
+## Errors and security
 
-- Use mensagens em português brasileiro nos retornos e logs autorais, preserve códigos e formatos de erro estáveis e não registre senhas, tokens, chaves ou outros segredos.
-- Em fluxos de autenticação, evite enumeração de usuários: quando o contrato definir uma resposta genérica, mantenha status e corpo iguais entre recusas equivalentes e registre a causa sem dados sensíveis.
+- Write authored responses and logs in the project's language, keep error codes and formats stable and never log passwords, tokens, keys or other secrets.
+- In authentication flows, avoid user enumeration: when the contract defines a generic response, keep status and body identical across equivalent refusals and log the cause without sensitive data.
 
-## Exploração manual e fluxos assíncronos
+## Manual exploration and asynchronous flows
 
-- Toda funcionalidade criada ou alterada deve manter suporte à exploração manual do caso de uso: preparação reproduzível com dados sintéticos isolados por execução, chamadas em etapas e roteiro curto com resultados esperados e evidências observáveis. Reutilize a documentação e os preparadores existentes no projeto.
-- Em fluxos assíncronos, encaminhamento à fila não comprova processamento concluído. Consulte a condição esperada com prazo limitado e erro explícito, sem pausas fixas como prova de sucesso.
+- Every feature created or changed keeps supporting manual exploration of the use case: reproducible setup with synthetic data isolated per run, step-by-step calls and a short script with expected results and observable evidence. Reuse the project's existing docs and setup tools.
+- In asynchronous flows, handing off to a queue does not prove the processing finished. Poll for the expected condition with a bounded timeout and an explicit error, not fixed sleeps as proof of success.

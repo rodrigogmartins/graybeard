@@ -1,11 +1,11 @@
 ---
 name: frontend
-description: Padrões de frontend independentes de framework (componentes, estado, acessibilidade, testes). Use ao criar ou alterar UI.
+description: Framework-independent frontend standards (components, state, accessibility, tests). Use when creating or changing UI.
 ---
 
 # frontend
 
-<!-- Só o que difere do padrão do modelo. Exemplos curtos > prosa.
-     Material longo: crie references/*.md e aponte aqui, ex: [testes](references/testing.md). -->
+<!-- Only what differs from the model's default. Short examples > prose.
+     Long material: create references/*.md and link it here, e.g. [tests](references/testing.md). -->
 
 - TODO

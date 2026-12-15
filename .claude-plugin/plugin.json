@@ -1,7 +1,7 @@
 {
   "name": "graybeard",
-  "version": "0.6.2",
-  "description": "Padrões, boas práticas e fluxos de desenvolvimento",
+  "version": "0.7.0",
+  "description": "Development standards, good practices and workflows",
   "author": { "name": "Rodrigo Martins" },
   "license": "MIT",
   "icon": "assets/logo.png"

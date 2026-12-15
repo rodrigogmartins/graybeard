@@ -1,17 +1,17 @@
 ---
-name: LINGUAGEM
-description: Padrões de LINGUAGEM (estrutura, estilo, testes com FERRAMENTA). Use ao escrever ou revisar código LINGUAGEM (*.EXT).
+name: LANGUAGE
+description: LANGUAGE standards (structure, style, tests with TOOL). Use when writing or reviewing LANGUAGE code (*.EXT).
 ---
 
-# LINGUAGEM
+# LANGUAGE
 
-<!-- Copie esta pasta para skills/<linguagem>/ e troque LINGUAGEM/EXT/FERRAMENTA.
-     O "name" precisa ser igual ao nome da pasta. A description é o gatilho: seja específico. -->
+<!-- Copy this folder to skills/<language>/ and replace LANGUAGE/EXT/TOOL.
+     "name" must match the folder name. The description is the trigger: be specific. -->
 
-## Estrutura
+## Structure
 - TODO
 
-## Testes
+## Tests
 
-Carregue também a skill `tests` (regras gerais de testes).
+Also load the `tests` skill (general testing rules).
 - TODO

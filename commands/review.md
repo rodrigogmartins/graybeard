@@ -1,8 +1,8 @@
 ---
-description: Revisar o diff atual com o agente revisor independente antes do commit.
-argument-hint: "[escopo: arquivo, caso de uso ou commit]"
+description: Review the current diff with the independent reviewer agent before committing.
+argument-hint: "[scope: file, use case or commit]"
 ---
 
-Use o subagente `reviewer` para revisar as alterações atuais do repositório
-(`git diff` e `git diff --cached`) seguindo o checklist dele.
-Escopo indicado pelo usuário (se vazio, todo o diff): $ARGUMENTS
+Use the `reviewer` subagent to review the repository's current changes
+(`git diff` and `git diff --cached`) following its checklist.
+Scope given by the user (if empty, the whole diff): $ARGUMENTS

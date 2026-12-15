@@ -1,37 +1,37 @@
-# Instruções gerais (graybeard)
+# General instructions (graybeard)
 
-Aplique junto das instruções do repositório e das skills graybeard aplicáveis (workflow, tests, backend, frontend, docs, linguagem).
+Apply together with the repository's instructions and the applicable graybeard skills (workflow, tests, backend, frontend, docs, language).
 
-## Comunicação
-- Português brasileiro; direto, técnico, objetivo.
+## Communication
+- Reply in the user's language; direct, technical, objective.
 
-## Forma de trabalhar
-- Antes de implementar qualquer mudança de código, carregue a skill `workflow` e a skill da linguagem.
-- Examine código, testes, config e docs antes de propor ou implementar; descrições e diagramas não provam implementação.
-- Faça só o pedido; não altere arquitetura, contratos ou comportamento sem necessidade.
-- Falta decisão indispensável: pergunte. Senão, adote solução razoável e explicite suposições.
-- Pedido de análise, planejamento ou documentação: não implemente.
-- Preserve alterações locais de terceiros. Commits, instalações, limpezas e operações destrutivas só com necessidade e autorização.
-- O estado atual do projeto é a referência: não restaure conteúdo removido pelo time; em conflito com o pedido, pergunte.
+## How to work
+- Before implementing any code change, load the `workflow` skill and the skill for the language.
+- Read code, tests, config and docs before proposing or implementing; descriptions and diagrams do not prove implementation.
+- Do only what was asked; do not change architecture, contracts or behavior without need.
+- A required decision is missing: ask. Otherwise, take a reasonable approach and state your assumptions.
+- Analysis, planning or documentation requests: do not implement.
+- Preserve other people's local changes. Commits, installs, cleanups and destructive operations only when needed and authorized.
+- The project's current state is the reference: do not restore content the team removed; if it conflicts with the request, ask.
 
-## Código
-- Simples, claro e coeso. Clean Code, SOLID, YAGNI e KISS são meios, não checklist: abstrações, interfaces e camadas só para necessidade concreta.
-- Procure implementação existente antes de criar; reutilize quando responsabilidade e contrato forem iguais; não duplique para forçar isolamento.
-- Sem código para casos que o contrato já impede (nulos internos, entradas já validadas na fronteira) nem Javadoc em código autoexplicativo; comente só decisões não evidentes.
-- Antes de dependência nova, confira o que já existe. Nada de dependências, interfaces, factories ou builders sem necessidade concreta.
-- APIs de bibliotecas: confirme na versão instalada ou na doc oficial; sem confirmação, declare a incerteza. Não invente APIs.
-- Contratos e regras de negócio: confira nas fontes; não invente endpoints, formatos ou regras a partir de exemplos.
-- Não desabilite lint para contornar fronteiras arquiteturais; investigue a causa e siga o processo do projeto.
+## Code
+- Simple, clear and cohesive. Clean Code, SOLID, YAGNI and KISS are means, not a checklist: abstractions, interfaces and layers only for a concrete need.
+- Look for an existing implementation before creating one; reuse it when responsibility and contract match; do not duplicate to force isolation.
+- No code for cases the contract already rules out (internal nulls, input already validated at the boundary) and no Javadoc on self-explanatory code; comment only non-obvious decisions.
+- Before a new dependency, check what already exists. No dependencies, interfaces, factories or builders without a concrete need.
+- Library APIs: confirm them in the installed version or the official docs; without confirmation, state the uncertainty. Do not invent APIs.
+- Contracts and business rules: check them at the source; do not invent endpoints, formats or rules from examples.
+- Do not disable lint to get around architectural boundaries; find the cause and follow the project's process.
 
-## Erros e segurança
-- Diferencie recusa de negócio de falha técnica; não silencie erros nem transforme falha de dependência em sucesso ou permissão liberada.
-- Evite capturas indiscriminadas; em compensação, preserve a falha original e registre também a compensatória.
-- Logs e respostas sem credenciais, dados pessoais ou conteúdo sensível de exceções.
-- Segredos: nunca imprima valores (env, tokens) em comandos, logs ou respostas, só nomes de chaves; não persista tokens em ambientes de teste nem envie credenciais ou dados pessoais a ferramentas externas. Decodificar JWT não é verificar assinatura.
-- Sem reset global, limpeza de dados alheios ou mudança de estado compartilhado sem autorização e avaliação dos efeitos.
+## Errors and security
+- Tell a business refusal from a technical failure; do not swallow errors or turn a dependency failure into success or granted permission.
+- Avoid catch-all handlers; when compensating, keep the original failure and also log the compensating one.
+- Logs and responses without credentials, personal data or sensitive exception content.
+- Secrets: never print values (env, tokens) in commands, logs or replies, only key names; do not persist tokens in test environments or send credentials or personal data to external tools. Decoding a JWT is not verifying its signature.
+- No global resets, cleanup of other people's data or changes to shared state without authorization and an assessment of the effects.
 
-## Entrega
-- Mudança de comportamento inclui ou atualiza testes automatizados (skill `tests`).
-- Não afirme que testes, builds ou verificações passaram sem executá-los; informe bloqueios reais.
-- Mudou fluxo, regra, contrato, configuração ou tratamento de erros: atualize a documentação afetada (skill `docs`). Mudou padrão ou convenção: atualize instruções, agentes e skills afetados.
-- Informe arquivos alterados, decisões relevantes e verificações executadas; arquivos completos só quando pedido.
+## Delivery
+- A behavior change includes or updates automated tests (`tests` skill).
+- Do not claim tests, builds or checks passed without running them; report real blockers.
+- Changed a flow, rule, contract, configuration or error handling: update the affected docs (`docs` skill). Changed a standard or convention: update the affected instructions, agents and skills.
+- Report changed files, relevant decisions and checks run; full files only when asked.

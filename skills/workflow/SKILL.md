@@ -1,15 +1,15 @@
 ---
 name: workflow
-description: Fluxo de desenvolvimento obrigatório (escopo, cenários derivados do requisito, menor alteração, testes e docs, relato). Use SEMPRE antes de implementar qualquer feature, correção, refatoração ou mudança de comportamento em código, inclusive pequenas.
+description: Required development workflow (scope, scenarios derived from the requirement, smallest change, tests and docs, report). Use ALWAYS before implementing any feature, fix, refactor or behavior change in code, including small ones.
 ---
 
-# Fluxo de desenvolvimento
+# Development workflow
 
-1. Entenda o escopo e examine a implementação, os testes, a configuração e a documentação relevantes.
-2. Derive do requisito os cenários de sucesso, recusas e efeitos que não devem ocorrer; não os infira da implementação existente.
-3. Identifique a arquitetura e os padrões já adotados. Implemente a menor alteração que atenda ao requisito sem modificar contratos ou comportamentos não solicitados.
-4. Ao tocar no código, observe code smells como sinais para investigar, não como violações automáticas. Exemplos: método longo com etapas distintas; classe com responsabilidades sem coesão; blocos duplicados que mudam juntos; muitos parâmetros que sempre viajam juntos; condicionais repetidas para o mesmo tipo; cadeia longa de getters; código morto; abstração ou generalidade sem segundo uso real. Consulte [Code smells](../../docs/code-smells.md) para sinais e opções de refatoração.
-5. Corrija um smell próximo somente quando a melhoria for local, de baixo risco e ajudar diretamente a mudança. Não amplie uma tarefa pequena em refatoração transversal: deixe melhorias independentes para outra alteração, salvo risco concreto de segurança, correção ou manutenção que justifique tratá-las agora.
-6. Preserve comportamento durante refatorações e use testes existentes ou focais para verificar isso. Evite adicionar abstrações ou reorganizar arquivos só para eliminar um smell nominal.
-7. Atualize os testes e a documentação diretamente afetados e execute as verificações pertinentes.
-8. Informe arquivos alterados, decisões relevantes e verificações executadas; identifique claramente qualquer bloqueio ou incerteza restante.
+1. Understand the scope and read the relevant implementation, tests, configuration and docs.
+2. Derive the success scenarios, refusals and effects that must not happen from the requirement; do not infer them from the existing implementation.
+3. Identify the architecture and patterns already in use. Implement the smallest change that meets the requirement, without changing contracts or behavior nobody asked for.
+4. While touching the code, treat code smells as signals to investigate, not automatic violations. Examples: a long method with distinct steps; a class with unrelated responsibilities; duplicated blocks that change together; many parameters that always travel together; repeated conditionals on the same type; a long chain of getters; dead code; abstraction or generality with no second real use. See [Code smells](../../docs/code-smells.md) for signals and refactoring options.
+5. Fix a nearby smell only when the improvement is local, low risk and directly helps the change. Do not grow a small task into a cross-cutting refactor: leave independent improvements for another change, unless a concrete security, correctness or maintenance risk justifies handling them now.
+6. Preserve behavior while refactoring and use existing or focused tests to check it. Avoid adding abstractions or reorganizing files only to remove a nominal smell.
+7. Update the directly affected tests and docs and run the relevant checks.
+8. Report changed files, relevant decisions and checks run; clearly name any remaining blocker or uncertainty.

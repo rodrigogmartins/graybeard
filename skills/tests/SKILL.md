@@ -1,16 +1,16 @@
 ---
 name: tests
-description: Padrões de testes independentes de linguagem - cenários derivados do requisito, cobertura de sucesso/falha/limites/efeitos colaterais, testes focais vs jornadas, ferramentas de preparação, escopo de verificação. Use ao escrever, alterar, revisar ou executar testes.
+description: Language-independent testing standards - scenarios derived from the requirement, coverage of success/failure/limits/side effects, focused tests vs journeys, setup tools, verification scope. Use when writing, changing, reviewing or running tests.
 ---
 
-# Testes e validação
+# Tests and validation
 
-- Toda mudança de comportamento deve incluir ou atualizar testes automatizados relevantes.
-- Testes unitários não devem depender de rede, banco ou serviços externos reais.
-- Cubra sucesso, falhas, limites, dados ausentes ou vazios e efeitos colaterais relevantes, sem criar testes redundantes ou acoplados a detalhes internos desnecessários.
-- Antes de implementar, identifique exemplos de sucesso, recusas e efeitos que não podem ocorrer. Derive as expectativas do requisito revisado, não da implementação ou de testes escritos para ela.
-- Separe testes focais de jornadas completas: automatize apenas as pré-condições do teste focal e identifique atalhos e etapas não exercitadas.
-- Teste ferramentas de preparação e inspeção, incluindo a ausência de efeitos colaterais quando pré-condições forem inválidas. Scripts auxiliares e testes automatizados não substituem o aceite humano.
-- Em ferramentas de teste e preparação, informe explicitamente pré-condições ausentes ou inválidas; não use somente cancelamento silencioso de requisição nem permita efeitos colaterais quando a preparação falhar.
-- Execute o menor conjunto de verificações que cubra a mudança e amplie-o quando os resultados justificarem.
-- Em mudanças estruturais, execute as verificações arquiteturais disponíveis e os testes dos consumidores afetados.
+- Every behavior change includes or updates the relevant automated tests.
+- Unit tests do not depend on a real network, database or external service.
+- Cover success, failures, limits, missing or empty data and relevant side effects, without redundant tests or tests coupled to needless internal details.
+- Before implementing, list examples of success, refusals and effects that must not happen. Derive expectations from the reviewed requirement, not from the implementation or tests written for it.
+- Separate focused tests from full journeys: automate only the focused test's preconditions and name the shortcuts and steps not exercised.
+- Test setup and inspection tools, including the absence of side effects when preconditions are invalid. Helper scripts and automated tests do not replace human acceptance.
+- In test and setup tools, report missing or invalid preconditions explicitly; do not rely only on silently cancelling a request, and do not allow side effects when setup fails.
+- Run the smallest set of checks that covers the change and widen it when the results justify it.
+- On structural changes, run the available architecture checks and the tests of affected consumers.
